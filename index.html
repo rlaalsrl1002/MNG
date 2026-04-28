@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M.N.G</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="startScreen" class="screen start-screen active">
+        <header class="start-header">
+          <p class="eyebrow">Hand Gesture Music Game</p>
+          <h1>M.N.G</h1>
+        </header>
+
+        <label class="name-field">
+          <span>USER</span>
+          <input id="nameInput" type="text" maxlength="16" placeholder="Player" autocomplete="off" />
+        </label>
+
+<div class="mode-board" aria-label="모드 선택">
+  <button class="mode-card easy selected" data-open-mode="normal" type="button">
+    <span>일반 모드</span>
+    <small>연습과 기본 스펠링을 선택합니다</small>
+  </button>
+
+  <button class="mode-card hard" data-open-mode="challenge" type="button">
+    <span>도전 모드</span>
+    <small>Time Attack / Speed Combo</small>
+  </button>
+
+  <button class="mode-card practice" data-open-mode="focus" type="button">
+    <span>집중력 훈련 모드</span>
+    <small>실수하면 종료되는 집중 훈련</small>
+  </button>
+</div>
+
+<div id="modePopup" class="mode-popup" aria-hidden="true">
+  <div class="mode-popup-card">
+    <button id="closeModePopup" class="close-button" type="button">닫기 ✕</button>
+
+    <p id="popupEyebrow" class="eyebrow">MODE SELECT</p>
+    <h2 id="popupTitle">일반 모드</h2>
+    <p id="popupDescription" class="popup-description">
+      원하는 플레이 방식을 선택하세요.
+    </p>
+
+    <div id="popupOptions" class="popup-options"></div>
+
+    <button id="popupStartButton" class="primary-button popup-start" type="button">
+      ▶ Game Start
+    </button>
+  </div>
+</div>
+
+        <div class="start-actions">
+          <button id="startButton" class="primary-button" type="button">▶ Start</button>
+          <button id="howButton" class="secondary-button" type="button">How to play</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen" aria-live="polite">
+        <aside class="left-rail">
+          <div class="camera-card">
+            <video id="inputVideo" playsinline></video>
+            <canvas id="outputCanvas"></canvas>
+            <div id="cameraStatus" class="camera-status">Camera idle</div>
+          </div>
+
+          <div class="stat-card detected">
+            <span class="stat-icon">✋</span>
+            <div>
+              <span class="label">인식된 손동작</span>
+              <strong id="detectedLabel">Unknown</strong>
+              <small id="fingerStateLabel">-</small>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-icon">⭐</span>
+            <div>
+              <span class="label">점수</span>
+              <strong id="scoreLabel">0</strong>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-icon">⚡</span>
+            <div>
+              <span class="label">콤보</span>
+              <strong id="comboLabel">0</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="center-stage">
+          <div class="top-strip">
+            <span id="modeBadge" class="mode-badge">Practice</span>
+            <strong id="progressLabel">Ready</strong>
+          </div>
+
+          <div class="target-panel">
+            <div id="sequenceList" class="sequence-list"></div>
+            <span class="target-caption">현재 목표</span>
+            <div id="targetLabel" class="target-letter">Ready</div>
+            <p id="hintLabel" class="hint-text">카메라 권한을 허용해주세요.</p>
+            <div class="hold-track">
+              <div id="holdFill" class="hold-fill"></div>
+            </div>
+            <div id="resultMessage" class="result-message">Start when ready.</div>
+          </div>
+
+          <div id="timerBar" class="timer-bar">
+            <span id="timerFill"></span>
+          </div>
+        </section>
+
+        <aside class="right-rail">
+          <div class="side-card">
+            <span class="label">모드</span>
+            <strong id="sideModeLabel">Practice</strong>
+          </div>
+          <div id="lifeCard" class="side-card life-card">
+            <span class="label">Life</span>
+            <strong id="lifeLabel">Life: ♥♥♥</strong>
+          </div>
+          <div class="side-card">
+            <span class="label">결과</span>
+            <strong id="sideResult">---</strong>
+          </div>
+          <button id="restartButton" class="primary-button compact" type="button">↻ 다시하기</button>
+          <button id="menuButton" class="secondary-button compact" type="button">⌂ 메인 메뉴</button>
+          <button id="muteButton" class="secondary-button compact" type="button">🔊 Sound</button>
+          <button id="gameStartButton" class="primary-button compact utility-hidden" type="button">▶ Game Start</button>
+          <div id="sideSequence" hidden></div>
+          <label class="camera-select utility-hidden">
+            <span class="label">Camera</span>
+            <select id="cameraFacingSelect">
+              <option value="user">Front</option>
+              <option value="environment">Back</option>
+            </select>
+          </label>
+        </aside>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen">
+        <div class="result-card">
+          <p class="eyebrow">Round Complete</p>
+          <h2>결과</h2>
+          <div class="result-grid">
+            <div><span id="finalScoreLabel">최종 점수</span><strong id="finalScore">0</strong></div>
+            <div><span id="finalAccuracyLabel">정확도</span><strong id="finalAccuracy">0%</strong></div>
+            <div><span id="finalComboLabel">최고 콤보</span><strong id="finalCombo">0</strong></div>
+          </div>
+          <p id="performanceMessage" class="performance-message">좋아요!</p>
+          <div class="result-actions">
+            <button id="retryButton" class="primary-button" type="button">다시 하기</button>
+            <button id="changeModeButton" class="secondary-button" type="button">모드 변경</button>
+            <button id="leaderboardButton" class="secondary-button" type="button">리더보드 보기</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-card">
+          <div class="leaderboard-head">
+            <h2>Dashboard</h2>
+            <div class="tabs dashboard-tabs">
+              <button class="tab active" data-filter="all" type="button">전체</button>
+              <button class="tab" data-filter="normal" type="button">일반 모드</button>
+              <button class="tab" data-filter="practice" type="button">Practice</button>
+              <button class="tab" data-filter="basic" type="button">Basic Spell</button>
+              <button class="tab" data-filter="timeAttack" type="button">Time Attack</button>
+              <button class="tab" data-filter="speedCombo" type="button">Speed Combo</button>
+              <button class="tab" data-filter="focus" type="button">Focus</button>
+            </div>
+          </div>
+          <ol id="leaderboardList" class="leaderboard-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <div id="howOverlay" class="overlay" aria-hidden="true">
+      <section class="how-card" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+        <button id="closeHowButton" class="close-button" type="button">닫기 ✕</button>
+        <h2 id="howTitle">How to play</h2>
+        <p>카메라 앞에서 손동작으로 철자를 입력하는 게임입니다.</p>
+        <p>화면의 목표 문자를 손동작으로 만들고, 일정 시간 유지하면 자동 판정됩니다.</p>
+
+        <div class="gesture-guide">
+          <div><strong>M</strong><span>주먹 (Rock)</span></div>
+          <div><strong>N</strong><span>엄지만 펴기</span></div>
+          <div><strong>G</strong><span>검지만 펴기</span></div>
+          <div><strong>H</strong><span>검지 + 중지 펴기</span></div>
+          <div><strong>C</strong><span>손 전체 펴기 (Paper)</span></div>
+          <div><strong>I</strong><span>새끼만 펴기</span></div>
+        </div>
+
+        <p class="practice-note">Practice Mode는 Rock / Paper / Scissors 손동작을 연습하는 모드입니다.</p>
+      </section>
+    </div>
+
+    <div id="cameraPreviewOverlay" class="camera-preview-overlay" aria-hidden="true">
+      <section class="camera-preview-card">
+        <p class="eyebrow">Camera Preview</p>
+        <h2>카메라를 확인하세요</h2>
+        <div id="previewCameraMount" class="preview-camera-mount"></div>
+        <div id="previewCountdown" class="preview-countdown" aria-live="polite"></div>
+        <p id="previewMessage" class="preview-message">
+          Game Start를 누르거나 15초 후 자동으로 시작됩니다.
+        </p>
+        <button id="previewStartButton" class="primary-button" type="button">▶ Game Start</button>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
