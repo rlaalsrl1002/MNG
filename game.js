@@ -8,6 +8,7 @@ import {
   createLeaderboardEntry,
   getAccuracy,
   getAverageReactionTime,
+  getGradeResult,
   renderLives
 } from "./scoring.js";
 import { playSound, toggleMute } from "./sound.js";
@@ -28,6 +29,7 @@ const FOCUS_TOTAL_MS = 20000;
 const FOCUS_TARGET_TIMEOUT_MS = MODES.speedCombo.timerMs;
 const focusNextDelay = 1200;
 const focusGraceMs = 800;
+const PRACTICE_NEXT_DELAY = 900;
 
 const smoother = createGestureSmoother(5);
 const camera = createCameraController({
@@ -571,7 +573,7 @@ function judgePracticeCorrect(nextTarget) {
   flashResult("correct");
   playSound("correct");
   gameState.phase = "pause";
-  setTimeout(nextTarget, 450);
+  setTimeout(nextTarget, PRACTICE_NEXT_DELAY);
 }
 
 function updateTimeoutMiss() {
@@ -599,7 +601,7 @@ function judgeFocusCorrect(elapsed) {
   ui.resultMessage.className = "result-message correct";
   ui.sideResult.textContent = "Correct!";
   flashResult("correct");
-  animateCombo();
+  animateCombo(gameState.combo);
   playSound(gameState.combo >= 3 ? "combo" : "correct");
   gameState.phase = "pause";
   updateHud();
@@ -653,7 +655,7 @@ function judgeCurrent(rank) {
     ui.resultMessage.className = "result-message correct";
     ui.sideResult.textContent = `${rank}!`;
     flashResult("correct");
-    animateCombo();
+    animateCombo(gameState.combo);
     playSound(gameState.combo >= 3 ? "combo" : "correct");
   } else {
     gameState.combo = 0;
@@ -778,6 +780,7 @@ function finishRound() {
     if (saveBestScore(entry)) ui.performanceMessage.textContent += " NEW BEST SCORE!";
   }
 
+  applyGradeResult();
   renderLeaderboard(gameState.leaderboardFilter, gameState.currentPlayer);
   showScreen("result");
 }
@@ -796,8 +799,16 @@ function showFocusResult(reason) {
   const entry = createLeaderboardEntry(gameState, ui, accuracy, { survivalTime: survivalMs });
   gameState.currentPlayer = { name: entry.name, mode: entry.mode, subMode: entry.subMode };
   if (saveBestScore(entry)) ui.performanceMessage.textContent += " NEW BEST SCORE!";
+  applyGradeResult();
   renderLeaderboard(gameState.leaderboardFilter, gameState.currentPlayer);
   showScreen("result");
+}
+
+function applyGradeResult() {
+  const grade = getGradeResult(gameState.score);
+  ui.finalGradeLabel.textContent = "이번 결과";
+  ui.finalGrade.textContent = `${grade.grade}등급`;
+  ui.performanceMessage.textContent += ` · ${grade.encouragement}`;
 }
 
 function updateHud() {

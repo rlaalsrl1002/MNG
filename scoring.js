@@ -21,6 +21,18 @@ export function getAverageReactionTime(gameState) {
     : 0;
 }
 
+export const GRADE_THRESHOLDS = [
+  { grade: "S", label: "매우 우수", minScore: 250, encouragement: "엄청난 집중력이에요. S등급 달성!" },
+  { grade: "A", label: "우수", minScore: 160, encouragement: "좋아요. 조금만 더 하면 S등급이에요!" },
+  { grade: "B", label: "보통", minScore: 80, encouragement: "감각이 잡히고 있어요. 콤보를 이어가 보세요!" },
+  { grade: "C", label: "연습 필요", minScore: 0, encouragement: "괜찮아요. 연습 모드에서 손동작을 익히면 금방 좋아져요!" }
+];
+
+export function getGradeResult(score) {
+  // 점수 기준 등급. 나중에 UT 결과에 맞춰 threshold만 조정할 수 있다.
+  return GRADE_THRESHOLDS.find((item) => score >= item.minScore) || GRADE_THRESHOLDS.at(-1);
+}
+
 export function renderLives(gameState) {
   const filled = "♥".repeat(Math.max(0, gameState.lives));
   const empty = "♡".repeat(Math.max(0, 3 - gameState.lives));

@@ -2,15 +2,15 @@ export const LETTERS = ["G", "H", "I", "C", "M", "N"];
 export const PRACTICE_TARGETS = ["Rock", "Paper", "Scissors"];
 
 export const GESTURE_HINTS = {
-  G: "검지만 펴기",
-  H: "검지 + 중지 펴기",
-  I: "새끼만 펴기",
-  C: "손 전체 펴기",
-  M: "주먹",
-  N: "엄지만 펴기",
+  G: "☝ 2번 손가락 (검지)만 펴기",
+  H: "✌ 2번 손가락 (검지) + 3번 손가락 (중지)",
+  I: "🤙 5번 손가락 (새끼)만 펴기",
+  C: "🖐 손 전체 펴기",
+  M: "✊ 주먹",
+  N: "↔ 1번 손가락 (엄지)만 펴기",
   Rock: "주먹",
   Paper: "손 전체 펴기",
-  Scissors: "검지 + 중지 펴기"
+  Scissors: "2번 손가락 (검지) + 3번 손가락 (중지)"
 };
 
 // 최근 5프레임을 다수결로 안정화한다. Unknown이 2프레임 이하이면 흔들림으로 보고 무시한다.

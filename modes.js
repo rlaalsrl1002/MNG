@@ -2,8 +2,8 @@ import { LETTERS, PRACTICE_TARGETS } from "./gesture.js";
 
 // 모드별 기본 설정을 한곳에서 관리한다.
 export const MODES = {
-  practice: { label: "Practice", length: 1, holdTime: 800, multiplier: 0, theme: "practice" },
-  basic: { label: "Basic Spell", length: 1, holdTime: 900, multiplier: 0, theme: "easy" },
+  practice: { label: "Practice", length: 1, holdTime: 1200, multiplier: 0, theme: "practice" },
+  basic: { label: "Basic Spell", length: 1, holdTime: 1100, multiplier: 0, theme: "easy" },
   timeAttack: { label: "Time Attack", length: 1, holdTime: 850, multiplier: 1, theme: "hard", timerMs: 20000 },
   speedCombo: { label: "Speed Combo", length: 1, holdTime: 650, multiplier: 1.5, theme: "hard", timerMs: 3000 },
   focus: { label: "Focus", length: 1, holdTime: 950, multiplier: 1, theme: "practice", timerMs: 6000 }

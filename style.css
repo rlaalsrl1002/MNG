@@ -473,6 +473,18 @@ h1 {
   text-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
 }
 
+.combo-hot {
+  animation: comboPop 520ms ease;
+  color: #34d399;
+  text-shadow: 0 0 22px rgba(52, 211, 153, 0.88), 0 0 34px rgba(56, 189, 248, 0.45);
+}
+
+.combo-ultra {
+  animation: comboUltra 720ms ease;
+  color: #f472b6;
+  text-shadow: 0 0 24px rgba(244, 114, 182, 0.95), 0 0 42px rgba(192, 132, 252, 0.7);
+}
+
 .timer-bar {
   height: 10px;
   overflow: hidden;
@@ -577,7 +589,7 @@ h1 {
 
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
@@ -740,6 +752,51 @@ h1 {
   min-height: 260px;
 }
 
+.hand-guide-panel {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.hand-guide-panel strong,
+.hand-guide-panel span,
+.hand-guide-panel small {
+  display: block;
+}
+
+.hand-guide-panel strong {
+  color: var(--text);
+  font-weight: 950;
+}
+
+.hand-guide-panel span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-weight: 760;
+}
+
+.hand-guide-panel small {
+  margin-top: 6px;
+  color: #bae6fd;
+  font-weight: 760;
+}
+
+.hand-frame {
+  width: 92px;
+  height: 116px;
+  margin: 0 auto;
+  border: 2px dashed rgba(56, 189, 248, 0.78);
+  border-radius: 52% 52% 42% 42%;
+  box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.15), 0 0 24px rgba(56, 189, 248, 0.2);
+}
+
 .preview-camera-mount .camera-card {
   width: min(620px, 100%);
   margin: 0 auto;
@@ -818,9 +875,30 @@ body.light .how-card {
   font-size: 2.4rem;
 }
 
+.gesture-emoji {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.gesture-image {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 4px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
 .practice-note {
   color: var(--muted);
   font-weight: 800;
+}
+
+.guide-note {
+  color: var(--muted);
+  font-weight: 820;
 }
 
 @media (max-width: 1100px) {
@@ -866,6 +944,11 @@ body.light .how-card {
     font-size: 1.6rem;
   }
 
+  .hand-guide-panel {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
   .dashboard-row {
     grid-template-columns: 52px 1fr 1fr;
   }
@@ -894,6 +977,13 @@ body.light .how-card {
   0% { transform: scale(1); }
   55% { transform: scale(1.28); }
   100% { transform: scale(1); }
+}
+
+@keyframes comboUltra {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.36) rotate(-3deg); }
+  70% { transform: scale(1.18) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
 @keyframes beatIndicator {

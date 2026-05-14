@@ -33,9 +33,11 @@ export const ui = {
   finalScoreLabel: $("#finalScoreLabel"),
   finalAccuracyLabel: $("#finalAccuracyLabel"),
   finalComboLabel: $("#finalComboLabel"),
+  finalGradeLabel: $("#finalGradeLabel"),
   finalScore: $("#finalScore"),
   finalAccuracy: $("#finalAccuracy"),
   finalCombo: $("#finalCombo"),
+  finalGrade: $("#finalGrade"),
   performanceMessage: $("#performanceMessage"),
   leaderboardList: $("#leaderboardList"),
   gameStartButton: $("#gameStartButton"),
@@ -188,8 +190,13 @@ export function flashResult(kind) {
   }
 }
 
-export function animateCombo() {
-  ui.comboLabel.classList.remove("combo-pop");
+export function animateCombo(combo = 0) {
+  ui.comboLabel.classList.remove("combo-pop", "combo-hot", "combo-ultra");
   void ui.comboLabel.offsetWidth;
   ui.comboLabel.classList.add("combo-pop");
+  if (combo >= 10) {
+    ui.comboLabel.classList.add("combo-ultra");
+  } else if (combo >= 5) {
+    ui.comboLabel.classList.add("combo-hot");
+  }
 }
